@@ -57,6 +57,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
           <div className="space-y-1 text-slate-300">
             <div>Available commands:</div>
             <div className="text-accent">  projects    - Browse production systems & case studies</div>
+            <div className="text-accent">  harness     - Open Go Agent Harness architecture details</div>
             <div className="text-accent">  pubo        - Open Pubo layered Go system details</div>
             <div className="text-accent">  lore        - Open Lore Agent skill generator</div>
             <div className="text-accent">  skillsocket - Open SkillSocket real-time platform</div>
@@ -75,6 +76,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
         output = 'Navigated to #projects section.';
         onClose();
         break;
+
+      case 'harness': {
+        const harness = PROJECTS.find((p) => p.id === 'go-agent-harness');
+        if (harness) {
+          onSelectProject(harness);
+          output = 'Opening Go Agent Harness architecture spec...';
+          onClose();
+        }
+        break;
+      }
 
       case 'pubo': {
         const pubo = PROJECTS.find((p) => p.id === 'pubo');
@@ -200,7 +211,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
         {/* Quick Click Commands */}
         <div className="flex items-center gap-1.5 px-4 py-2 bg-slate-950/50 border-t border-slate-800/60 overflow-x-auto text-[11px]">
           <span className="text-slate-500 mr-1">Quick:</span>
-          {['help', 'pubo', 'lore', 'skillsocket', 'lab', 'github', 'contact', 'clear'].map((c) => (
+          {['help', 'harness', 'pubo', 'lore', 'skillsocket', 'lab', 'github', 'contact', 'clear'].map((c) => (
             <button
               key={c}
               onClick={() => handleCommand(c)}

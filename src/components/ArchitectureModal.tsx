@@ -50,12 +50,12 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ project, o
         {/* Body */}
         <div className="p-6 overflow-y-auto space-y-5">
           {project.bannerImage && (
-            <div className="rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 aspect-[16/9] max-h-60 bg-zinc-950">
+            <div className="rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 flex items-center justify-center p-2">
               <img
                 src={project.bannerImage}
                 alt={project.title}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="max-h-72 w-auto max-w-full object-contain rounded"
               />
             </div>
           )}

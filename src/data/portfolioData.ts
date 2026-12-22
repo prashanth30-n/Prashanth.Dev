@@ -29,8 +29,8 @@ export const PERSONAL_INFO = {
   location: "Hyderabad, India",
   timezone: "Asia/Kolkata",
   avatarUrl: "https://avatars.githubusercontent.com/u/201189542?v=4",
-  resumePath: "/resume.pdf",
-  resumeDirectAsset: "/assets/aistudio/Prashanth_Nakirekanti_oct_resume_c2522847.pdf",
+  resumePath: "/assets/aistudio/Prashanth_updated_resume_4d074c63.pdf",
+  resumeDirectAsset: "/assets/aistudio/Prashanth_updated_resume_4d074c63.pdf",
   links: {
     github: "https://github.com/prashanth30-n",
     linkedin: "https://www.linkedin.com/in/nakirekanti-prashanth30/",
@@ -52,16 +52,16 @@ export const EDUCATION = {
 
 export const ACHIEVEMENTS = [
   {
-    title: "Hacktoberfest — 2nd Prize Winner",
-    description: "Awarded 2nd Prize at IARE Hacktoberfest for Lore Agent, extracting and structuring repository PR review histories into verified Agent Skills."
+    title: "IARE Hacktoberfest — 2nd Prize",
+    description: "Won second prize in the Hacktoberfest held at IARE, recognized for Lore Agent and verified Agent Skills."
   },
   {
-    title: "Data Structures & Algorithms: 400+ Problems",
-    description: "Solved 400+ problems on LeetCode in Java covering trees, graphs, dynamic programming, and concurrency."
+    title: "Data Structures and Algorithms: 400+ Problems",
+    description: "Solved 400+ problems on LeetCode using Java."
   },
   {
-    title: "Building in Public on X",
-    description: "Regularly documents engineering builds, architectural tradeoffs, and technical learnings for an active tech audience."
+    title: "Building in Public",
+    description: "Regularly documents engineering projects and technical learnings on X."
   }
 ];
 
@@ -69,47 +69,115 @@ export const STACK_CATEGORIES: StackCategory[] = [
   {
     number: "01",
     category: "Languages",
-    items: ["Go", "Python", "Java", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"]
+    items: ["Go", "Python", "Java", "JavaScript", "SQL"]
   },
   {
     number: "02",
     category: "Backend",
-    items: ["Node.js", "Express.js", "Echo (Go)", "REST APIs", "Microservices", "JWT Auth", "Redis", "Asynq", "WebSockets"]
+    items: ["Node.js", "Express.js", "Echo (Go)", "REST APIs", "JWT Authentication"]
   },
   {
     number: "03",
-    category: "Databases",
-    items: ["PostgreSQL", "MongoDB", "Redis (caching)", "SQLite"]
+    category: "AI / Agents",
+    items: [
+      "AWS Strands SDK",
+      "AWS Bedrock",
+      "Gemini API",
+      "Ollama",
+      "LLM Integration",
+      "Tool-Using Agents",
+      "Multi-Agent Orchestration",
+      "Agent Harness Engineering",
+      "Prompt Engineering"
+    ]
   },
   {
     number: "04",
-    category: "AI / Agents",
-    items: ["AWS Strands SDK", "AWS Bedrock", "Multi-Agent Swarm", "DAG Workflows", "Tool-Using Agents", "Ollama", "SKILL.md"]
+    category: "Databases",
+    items: ["PostgreSQL", "MongoDB", "SQLite"]
   },
   {
     number: "05",
     category: "Cloud & DevOps",
-    items: ["Docker", "AWS (Bedrock; S3)", "Azure Blob Storage", "Render", "Cloudinary", "GitHub Actions (CI/CD)", "Git", "Linux", "Postman"]
+    items: ["AWS S3", "Azure Blob Storage", "Docker", "GitHub Actions", "Render", "Cloudinary", "Git", "Linux", "Postman"]
   },
   {
     number: "06",
-    category: "CS Fundamentals",
-    items: ["DSA (400+ LeetCode)", "DBMS", "Operating Systems", "OOP", "Computer Networks"]
+    category: "Frontend & Mobile",
+    items: ["React.js", "React Native (Expo)", "Flutter"]
   }
 ];
 
 export const PROJECTS: Project[] = [
   {
+    id: "go-agent-harness",
+    title: "Go Agent Harness",
+    subtitle: "Agentic AI Runtime",
+    status: "Completed",
+    tags: ["Go 1.25", "Echo", "Gemini API", "REST APIs", "Tool Registry", "Unit Tests"],
+    description: "Architected and built a model-independent agent harness from scratch in Go, implementing a bounded execution loop, allowlisted tool registry, tool-round limits, per-tool timeouts, context propagation, and pre-execution input validation.",
+    bullets: [
+      "Engineered a Gemini REST adapter for generateContent, preserving thoughtSignature metadata across multi-turn tool interactions; implemented HTTP 503 retries, exponential backoff, Retry-After, a 3-minute deadline, and 1 MiB response-size limits.",
+      "Exposed POST /chat and GET /health through Echo with request validation, error handling, built-in clock and calculator tools, and Go unit tests."
+    ],
+    githubUrl: "https://github.com/prashanth30-n/Agent_Harness_In_Go",
+    screenshots: [
+      "https://raw.githubusercontent.com/prashanth30-n/Agent_Harness_In_Go/main/Screenshot%202026-12-16%20225925.png"
+    ],
+    bannerImage: "https://raw.githubusercontent.com/prashanth30-n/Agent_Harness_In_Go/main/Screenshot%202026-12-16%20225925.png",
+    architectureDiagram: `Client Request (POST /chat · GET /health)
+      │
+      ▼
+[ internal/httpapi — Echo HTTP Handler ]
+      │  (Request validation · context propagation · error mapping)
+      ▼
+[ internal/agent — Bounded Execution Loop ]
+      │  (Tool-round limits · total call cap · per-tool timeouts)
+      ├──► [ internal/gemini — Gemini REST Adapter ]
+      │       (generateContent · thoughtSignature preservation)
+      │       (HTTP 503 retries · Retry-After · 3m deadline · 1 MiB cap)
+      │
+      └──► [ internal/tools — Allowlisted Tool Registry ]
+              (Pre-execution input validation · current_time · calculator)`
+  },
+  {
+    id: "agents-architectures",
+    title: "Agents and Architectures",
+    subtitle: "Multi-Agent Swarms & DAG Workflows",
+    status: "Under active development",
+    tags: ["Python", "AWS Strands SDK", "AWS Bedrock", "Ollama"],
+    description: "Implemented four agent architectures using AWS Strands SDK, including a Swarm of collaborating specialists sharing memory, graph-based DAG workflows with conditional routing, and sequential chains producing structured decision memos.",
+    bullets: [
+      "Integrated tool use and persistent session management to restore agent context across restarts.",
+      "Ran agents on AWS Bedrock and Ollama models with structured debug logging and S3-backed session storage."
+    ],
+    githubUrl: "https://github.com/prashanth30-n/Agents_and_Architechtures",
+    bannerImage: "/src/assets/images/agentic_cloud_engine_1794203333952.jpg",
+    architectureDiagram: `User / Session Input
+      │
+      ▼
+[ Strands Agent Orchestrator ]
+      │
+      ├── Memory Router [ Shared Vector Store · Session State ]
+      ├── Swarm Specialist 1 (Data Miner & Tool Execution)
+      ├── Swarm Specialist 2 (DAG Conditional Router)
+      └── Swarm Specialist 3 (Bedrock Claude 3.5 / Ollama Synthesizer)
+      │
+      ▼
+[ S3-Backed Persistent Session Storage & Structured Decision Memo ]`
+  },
+  {
     id: "pubo",
     title: "Pubo",
     subtitle: "Build-in-Public Platform",
     status: "Completed",
-    tags: ["Go", "React Native (Expo)", "PostgreSQL", "Redis", "Asynq", "Echo", "Clerk", "Azure Blob Storage", "Docker"],
-    description: "Built a cross-platform mobile app (Go + React Native/Expo) enabling creators to compose and cross-post content to Bluesky and LinkedIn, on a layered Handler → Service → Repository backend spanning 20+ Go packages under an idiomatic cmd/ + internal/ layout.",
+    tags: ["Go", "React Native (Expo)", "PostgreSQL", "Echo", "Clerk", "Azure Blob Storage", "Docker"],
+    description: "Built a cross-platform mobile application using Go and React Native (Expo), enabling creators to compose and cross-post content to Bluesky and LinkedIn; developed a layered backend following the Handler–Service–Repository pattern for clean separation of concerns.",
     bullets: [
-      "Engineered a 4-stage Echo middleware pipeline (CORS, token-bucket rate limiting at 100 req/min, UUID request-ID tracing, context enrichment), cutting production debug time by ~70% via correlated logs.",
-      "Integrated Clerk JWT authentication with stateless middleware-level validation, eliminating per-request database round-trips.",
-      "Built an Azure Blob Storage media pipeline for scalable image delivery across iOS/Android with SIGTERM-safe graceful shutdown."
+      "Engineered a four-stage Echo middleware pipeline covering CORS, token-bucket rate limiting (100 requests/min), UUID request-ID tracing, and context enrichment, reducing production debugging time by approximately 70% through correlated per-request logs.",
+      "Integrated Clerk-based JWT authentication with stateless middleware-level token validation and dependency injection across service components, eliminating per-request database round-trips and improving testability.",
+      "Designed an Azure Blob Storage media pipeline with structured Go repository abstractions for scalable image storage, retrieval, and delivery across iOS and Android clients.",
+      "Organized the backend into 20+ Go packages using an idiomatic cmd/ and internal/ structure; implemented structured JSON logging and SIGTERM-safe graceful shutdown to drain in-flight requests during redeployments."
     ],
     githubUrl: "https://github.com/prashanth30-n/Pubo",
     screenshots: [
@@ -135,44 +203,19 @@ export const PROJECTS: Project[] = [
 [ Repositories ]
       │
       ▼
-[ PostgreSQL Primary + Redis Asynq Worker Queue ]`
-  },
-  {
-    id: "agents-architectures",
-    title: "Agents and Architectures",
-    subtitle: "Multi-Agent Swarms & DAG Workflows",
-    status: "Under active development",
-    tags: ["Python", "AWS Strands SDK", "AWS Bedrock", "Claude 3.5", "Ollama", "DAG Workflows", "Multi-Agent Swarm"],
-    description: "Implemented four agent architectures with the AWS Strands SDK — a Swarm of collaborating specialists sharing memory, graph-based DAG workflows with conditional routing, and sequential chains producing structured decision memos.",
-    bullets: [
-      "Integrated tool use and persistent session management restoring full context across restarts.",
-      "Ran agents on AWS Bedrock models and Ollama models with structured debug logging across the multi-agent graph for traceability, and structured for S3-backed session storage."
-    ],
-    githubUrl: "https://github.com/prashanth30-n/Agents_and_Architechtures",
-    bannerImage: "/src/assets/images/agentic_cloud_engine_1794203333952.jpg",
-    architectureDiagram: `User / Session Input
-      │
-      ▼
-[ Strands Agent Orchestrator ]
-      │
-      ├── Memory Router [ Shared Vector Store · Session State ]
-      ├── Swarm Specialist 1 (Data Miner & Tool Execution)
-      ├── Swarm Specialist 2 (DAG Conditional Router)
-      └── Swarm Specialist 3 (Bedrock Claude 3.5 / Ollama Synthesizer)
-      │
-      ▼
-[ S3-Backed Persistent Session Storage & Structured Decision Memo ]`
+[ PostgreSQL Primary Database ]`
   },
   {
     id: "skillsocket",
     title: "SkillSocket",
     subtitle: "Skill-Exchange Platform",
     status: "Completed",
-    tags: ["Flutter", "Node.js/Express", "MongoDB", "Cloudinary", "Docker", "Render", "GitHub Actions"],
-    description: "Shipped a full-stack skill-exchange platform (Flutter, Node.js/Express, MongoDB) featuring a Tinder-style swipe matching engine and community rooms, delivered across 3 sprints with a 4-member team.",
+    tags: ["Flutter", "Node.js/Express", "MongoDB", "Gemini", "Cloudinary", "Docker", "Render", "GitHub Actions"],
+    description: "Shipped a full-stack skill-exchange platform with a 4-member team across 3 sprints, featuring a Tinder-style swipe matching engine and community rooms.",
     bullets: [
-      "Designed a modular Express backend (JWT auth, bcrypt hashing, role-based middleware, Mongoose schemas, 9+ REST endpoints) and integrated Gemini 1.5 Flash behind a circuit breaker with cached fallbacks, keeping chat available during upstream outages.",
-      "Built a Cloudinary media pipeline with client-side compression, cutting payload size by ~60%, and automated CI/CD with GitHub Actions, deploying via Docker to Render to cut release time from ~20 min to ~3 min across 25+ deploys."
+      "Designed a modular Express backend with JWT authentication, bcrypt password hashing, role-based middleware, Mongoose schemas, and 9+ REST endpoints; integrated Gemini 1.5 Flash behind a circuit breaker with cached fallbacks to maintain chat availability during upstream outages.",
+      "Built a Cloudinary media pipeline with client-side compression, reducing average payload size by approximately 60%; automated CI/CD using GitHub Actions and Docker on Render, reducing release time from approximately 20 minutes to 3 minutes across 25+ deployments.",
+      "Built, packaged, and shipped production-ready Android release v1.0.2."
     ],
     githubUrl: "https://github.com/prashanth30-n/SkillSocket",
     screenshots: [
