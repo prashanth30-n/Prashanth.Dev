@@ -56,9 +56,11 @@ export const ProjectsTanishq: React.FC<ProjectsTanishqProps> = ({
                   )}
                 </div>
 
-                <span className={`text-[11px] font-mono px-2 py-0.5 rounded-full border ${getStatusBadge()}`}>
-                  {project.status}
-                </span>
+                {project.status && (
+                  <span className={`text-[11px] font-mono px-2 py-0.5 rounded-full border ${getStatusBadge()}`}>
+                    {project.status}
+                  </span>
+                )}
               </div>
 
               {/* Main summary */}

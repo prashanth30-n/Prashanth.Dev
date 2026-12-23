@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  status: 'Completed' | 'Under active development' | 'Hackathon Finalist' | 'IARE Hacktoberfest';
+  status?: 'Completed' | 'Under active development' | 'Hackathon Finalist' | 'IARE Hacktoberfest';
   tags: string[];
   description: string;
   bullets: string[];
@@ -144,7 +144,6 @@ export const PROJECTS: Project[] = [
     id: "agents-architectures",
     title: "Agents and Architectures",
     subtitle: "Multi-Agent Swarms & DAG Workflows",
-    status: "Under active development",
     tags: ["Python", "AWS Strands SDK", "AWS Bedrock", "Ollama"],
     description: "Implemented four agent architectures using AWS Strands SDK, including a Swarm of collaborating specialists sharing memory, graph-based DAG workflows with conditional routing, and sequential chains producing structured decision memos.",
     bullets: [
