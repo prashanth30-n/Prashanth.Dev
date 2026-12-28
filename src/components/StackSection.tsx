@@ -9,9 +9,6 @@ export const StackSection: React.FC = () => {
         <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 font-display">
           Stack
         </h2>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1">
-          This list grows faster than my GitHub stars — and I kinda like that.
-        </p>
       </div>
 
       <div className="space-y-6">
